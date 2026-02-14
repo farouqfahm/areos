@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AREOS — Agent Real Estate Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#09090b;--bg2:#111114;--bg3:#18181b;--text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;--purple:#a855f7;--blue:#3b82f6;--teal:#14b8a6;--grad:linear-gradient(135deg,var(--purple),var(--blue),var(--teal));--grad2:linear-gradient(135deg,#7c3aed,#2563eb,#0d9488);--glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.08);--radius:16px;--radius-sm:12px}
+html{scroll-behavior:smooth}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}a{color:inherit;text-decoration:none}.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:background .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(9,9,11,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border)}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.25rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:32px;align-items:center}.nav-links a{font-size:.875rem;color:var(--text2);transition:color .2s}.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;font-weight:600;font-size:.875rem;border:none;cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-primary{background:var(--grad);color:#fff;position:relative;overflow:hidden}.btn-primary::before{content:'';position:absolute;inset:0;background:var(--grad2);opacity:0;transition:opacity .3s}.btn-primary:hover::before{opacity:1}.btn-primary span{position:relative;z-index:1}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--glass-border)}.btn-ghost:hover{border-color:var(--purple);background:rgba(168,85,247,.08)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}.hamburger span{width:24px;height:2px;background:var(--text)}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.15;animation:float 8s ease-in-out infinite}
+.hero-glow-1{background:var(--purple);top:-10%;left:-5%}.hero-glow-2{background:var(--blue);bottom:-10%;right:-5%;animation-delay:3s}.hero-glow-3{background:var(--teal);top:40%;left:50%;animation-delay:5s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.hero .container{position:relative;z-index:1;text-align:center;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:var(--glass);border:1px solid var(--glass-border);font-size:.8rem;color:var(--text2);margin-bottom:32px;backdrop-filter:blur(10px)}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
+.hero h1 .gradient{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,2vw,1.25rem);color:var(--text2);max-width:640px;margin:0 auto 40px;line-height:1.7}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;justify-content:center;gap:48px;margin-top:64px;flex-wrap:wrap}
+.hero-stat{text-align:center}.hero-stat .num{font-size:2rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.hero-stat .label{font-size:.8rem;color:var(--text3);margin-top:4px}
+
+section{padding:100px 0}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--purple);margin-bottom:16px}
+.section-label::before{content:'';width:20px;height:1px;background:var(--purple)}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px}
+.section-desc{color:var(--text2);max-width:600px;font-size:1.05rem;line-height:1.7}
+.section-header{text-align:center;margin-bottom:64px}.section-header .section-desc{margin:0 auto}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+
+.problem{background:var(--bg2)}.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+.problem-card{padding:32px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px)}.problem-card .icon{font-size:2rem;margin-bottom:16px}.problem-card h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}.problem-card p{color:var(--text2);font-size:.95rem}
+
+.solution .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.solution-visual{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid var(--glass-border);animation:spin 30s linear infinite}
+.orbit-ring:nth-child(1){width:80%;height:80%}.orbit-ring:nth-child(2){width:60%;height:60%;animation-direction:reverse;animation-duration:20s}.orbit-ring:nth-child(3){width:40%;height:40%;animation-duration:15s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit-center{width:80px;height:80px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;z-index:1;box-shadow:0 0 60px rgba(168,85,247,.3)}
+.solution-text .section-desc{margin-bottom:32px}.solution-features{display:flex;flex-direction:column;gap:16px}
+.solution-feature{display:flex;gap:12px;align-items:flex-start}.solution-feature .check{width:24px;height:24px;border-radius:50%;background:rgba(20,184,166,.15);color:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;margin-top:2px}.solution-feature p{color:var(--text2);font-size:.95rem}
+
+.agents{background:var(--bg2)}.agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.agent-card{padding:32px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(12px);transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .3s}
+.agent-card:hover{transform:translateY(-4px);border-color:rgba(168,85,247,.2);background:rgba(255,255,255,.06)}.agent-card:hover::before{opacity:1}
+.agent-card .emoji{font-size:2.25rem;margin-bottom:16px;display:block}.agent-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}.agent-card p{color:var(--text2);font-size:.875rem;line-height:1.6}
+
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;position:relative}
+.how-steps::before{content:'';position:absolute;top:48px;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--glass-border),var(--glass-border),transparent)}
+.step{text-align:center}.step-num{width:80px;height:80px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:1.5rem;font-weight:800;backdrop-filter:blur(10px)}
+.step-num span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.step h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}.step p{color:var(--text2);font-size:.9rem;max-width:280px;margin:0 auto}
+
+.pricing{background:var(--bg2)}.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:64px}
+.price-card{padding:40px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px);position:relative;transition:all .3s}
+.price-card.popular{border-color:var(--purple);background:rgba(168,85,247,.05)}
+.price-card.popular::before{content:'Most Popular';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.75rem;font-weight:700;padding:6px 20px;border-radius:50px}
+.price-card .tier{font-size:.875rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:8px}
+.price-card .price{font-size:3rem;font-weight:900;margin-bottom:4px}.price-card .price span{font-size:1rem;font-weight:400;color:var(--text3)}
+.price-card .price-desc{color:var(--text2);font-size:.875rem;margin-bottom:24px}
+.price-card ul{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:12px}
+.price-card li{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--text2)}.price-card li::before{content:'✓';color:var(--teal);font-weight:700;font-size:.8rem}
+.price-card .btn{width:100%;justify-content:center}
+
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.testimonial{padding:32px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px)}
+.testimonial .stars{color:#facc15;margin-bottom:16px;letter-spacing:2px}
+.testimonial blockquote{font-size:.95rem;color:var(--text2);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testimonial .author{display:flex;align-items:center;gap:12px}.testimonial .avatar{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.testimonial .author-info .name{font-weight:600;font-size:.9rem}.testimonial .author-info .role{font-size:.8rem;color:var(--text3)}
+
+.faq{background:var(--bg2)}.faq-list{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1px solid var(--glass-border);border-radius:var(--radius-sm);overflow:hidden;background:var(--glass)}
+.faq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:.95rem;transition:color .2s;user-select:none}.faq-q:hover{color:var(--purple)}
+.faq-q .arrow{transition:transform .3s;font-size:.8rem;color:var(--text3)}.faq-item.open .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq-a-inner{padding:0 24px 20px;color:var(--text2);font-size:.9rem;line-height:1.7}
+
+.final-cta{text-align:center;position:relative;overflow:hidden}
+.final-cta .glow{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(150px);opacity:.1}.final-cta .glow-1{background:var(--purple);left:-10%;top:-20%}.final-cta .glow-2{background:var(--teal);right:-10%;bottom:-20%}
+.final-cta .container{position:relative;z-index:1}.final-cta h2{font-size:clamp(2rem,4vw,3.25rem);font-weight:900;margin-bottom:16px}
+.final-cta p{color:var(--text2);max-width:540px;margin:0 auto 40px;font-size:1.05rem}
+.email-form{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.email-form input{flex:1;min-width:240px;padding:14px 24px;border-radius:50px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text);font-size:.95rem;font-family:inherit;outline:none;transition:border-color .3s}
+.email-form input:focus{border-color:var(--purple)}.email-form input::placeholder{color:var(--text3)}
+
+footer{padding:48px 0 24px;border-top:1px solid var(--glass-border)}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:40px}
+.footer-brand .logo{font-size:1.1rem;margin-bottom:8px;display:block}.footer-brand p{color:var(--text3);font-size:.85rem;max-width:280px}
+.footer-links{display:flex;gap:48px;flex-wrap:wrap}.footer-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:12px;font-weight:600}
+.footer-col a{display:block;font-size:.875rem;color:var(--text2);margin-bottom:8px;transition:color .2s}.footer-col a:hover{color:var(--text)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:24px;border-top:1px solid var(--glass-border);font-size:.8rem;color:var(--text3)}
+.socials{display:flex;gap:16px}.socials a{color:var(--text3);transition:color .2s}.socials a:hover{color:var(--text)}
+
+.mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(9,9,11,.95);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mobile-menu.open{display:flex}.mobile-menu a{font-size:1.25rem;font-weight:600}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+@media(max-width:768px){
+.nav-links{display:none}.hamburger{display:flex}
+.hero h1{font-size:2.25rem}.hero-stats{gap:24px}
+.solution .container{grid-template-columns:1fr}.solution-visual{max-width:320px;margin:0 auto}
+.how-steps{grid-template-columns:1fr;gap:48px}.how-steps::before{display:none}
+.pricing-grid{grid-template-columns:1fr}.testimonials-grid{grid-template-columns:1fr}.agents-grid{grid-template-columns:1fr}
+.footer-top{flex-direction:column}section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="container"><a href="#" class="logo">AREOS</a><div class="nav-links"><a href="#agents">Agents</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#cta" class="btn btn-primary"><span>Get Started</span></a></div><button class="hamburger" onclick="document.getElementById('mobile').classList.add('open')" aria-label="Menu"><span></span><span></span><span></span></button></div></nav>
+<div class="mobile-menu" id="mobile"><button class="mobile-close" onclick="this.parentElement.classList.remove('open')">✕</button><a href="#agents" onclick="this.parentElement.classList.remove('open')">Agents</a><a href="#how" onclick="this.parentElement.classList.remove('open')">How It Works</a><a href="#pricing" onclick="this.parentElement.classList.remove('open')">Pricing</a><a href="#faq" onclick="this.parentElement.classList.remove('open')">FAQ</a><a href="#cta" class="btn btn-primary" onclick="document.getElementById('mobile').classList.remove('open')"><span>Get Started</span></a></div>
+
+<section class="hero"><div class="hero-glow hero-glow-1"></div><div class="hero-glow hero-glow-2"></div><div class="hero-glow hero-glow-3"></div><div class="container">
+<div class="hero-badge reveal"><span class="dot"></span> Now in Early Access</div>
+<h1 class="reveal">10 AI Agents.<br><span class="gradient">One Platform.<br>Zero Overhead.</span></h1>
+<p class="reveal">Your AI-powered real estate operations team. From lead gen to closing deals — automate everything with intelligent agents that work 24/7.</p>
+<div class="hero-btns reveal"><a href="#cta" class="btn btn-primary"><span>Get Started Free</span></a><a href="#how" class="btn btn-ghost">Book a Demo →</a></div>
+<div class="hero-stats reveal"><div class="hero-stat"><div class="num">10</div><div class="label">AI Agents</div></div><div class="hero-stat"><div class="num">24/7</div><div class="label">Always On</div></div><div class="hero-stat"><div class="num">90%</div><div class="label">Cost Reduction</div></div><div class="hero-stat"><div class="num">5min</div><div class="label">Setup Time</div></div></div>
+</div></section>
+
+<section class="problem"><div class="container"><div class="section-header"><div class="section-label reveal">The Problem</div><h2 class="section-title reveal">Real Estate Operations Are Broken</h2><p class="section-desc reveal">Your team is stretched thin, leads slip through the cracks, and hiring is painfully expensive.</p></div>
+<div class="problem-grid">
+<div class="problem-card reveal reveal-delay-1"><div class="icon">💸</div><h3>Hiring Is Expensive</h3><p>A full operations team costs $15K–$30K/month. Most agencies can't afford the talent they need to scale.</p></div>
+<div class="problem-card reveal reveal-delay-2"><div class="icon">🕳️</div><h3>Leads Fall Through Cracks</h3><p>Slow follow-ups, missed calls, and inconsistent nurturing mean you're losing deals every single day.</p></div>
+<div class="problem-card reveal reveal-delay-3"><div class="icon">🔥</div><h3>Teams Are Burned Out</h3><p>Agents juggle 20+ tools, manual processes, and endless admin work instead of closing deals.</p></div>
+</div></div></section>
+
+<section class="solution"><div class="container">
+<div class="solution-visual reveal"><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-center">AI</div></div>
+<div class="solution-text"><div class="section-label reveal">The Solution</div><h2 class="section-title reveal">Agent as a Service</h2><p class="section-desc reveal">Replace your entire back-office with 10 specialized AI agents that handle content, leads, support, ads, and everything in between — at a fraction of the cost.</p>
+<div class="solution-features">
+<div class="solution-feature reveal"><div class="check">✓</div><p>Replaces 6–10 full-time hires across marketing, ops, and support</p></div>
+<div class="solution-feature reveal"><div class="check">✓</div><p>Works 24/7 with zero downtime, zero sick days, zero drama</p></div>
+<div class="solution-feature reveal"><div class="check">✓</div><p>Learns your brand, market, and processes — gets smarter over time</p></div>
+<div class="solution-feature reveal"><div class="check">✓</div><p>Integrates with your existing CRM, MLS, and marketing stack</p></div>
+</div></div></div></section>
+
+<section class="agents" id="agents"><div class="container"><div class="section-header"><div class="section-label reveal">Your AI Team</div><h2 class="section-title reveal">10 Agents. Every Role Covered.</h2><p class="section-desc reveal">Each agent is purpose-built for a critical real estate function. Together, they run your entire operation.</p></div>
+<div class="agents-grid">
+<div class="agent-card reveal"><span class="emoji">🎨</span><h3>Content Creation & Social Media</h3><p>High-quality posts, reels, stories. Consistent brand presence across all platforms.</p></div>
+<div class="agent-card reveal"><span class="emoji">🔍</span><h3>SEO, Blogs & Website</h3><p>Rank higher, publish authority content, optimize your web presence automatically.</p></div>
+<div class="agent-card reveal"><span class="emoji">🎯</span><h3>Lead Management</h3><p>From generation to capture to nurturing to appointment booking. No lead left behind.</p></div>
+<div class="agent-card reveal"><span class="emoji">💬</span><h3>Customer Support</h3><p>24/7 AI-powered support for enquiries, property questions, and client communication.</p></div>
+<div class="agent-card reveal"><span class="emoji">📊</span><h3>Business Dev, CRM & Bookkeeping</h3><p>Manage relationships, track deals, automate financial records.</p></div>
+<div class="agent-card reveal"><span class="emoji">⚡</span><h3>Workflow Automation</h3><p>Task orchestration, team coordination, automated handoffs and reminders.</p></div>
+<div class="agent-card reveal"><span class="emoji">📈</span><h3>Market Intelligence</h3><p>Real-time analysis, investment tips, neighborhood insights, pricing strategy.</p></div>
+<div class="agent-card reveal"><span class="emoji">🏠</span><h3>Property Management</h3><p>Rental management, shortlet operations, tenant communication, maintenance tracking.</p></div>
+<div class="agent-card reveal"><span class="emoji">📞</span><h3>Outreach & Communication</h3><p>Cold/warm calls, SMS campaigns, email sequences. Multi-channel outreach on autopilot.</p></div>
+<div class="agent-card reveal"><span class="emoji">🎪</span><h3>Ad Specialist</h3><p>Generate crazy ROAS across Google, Meta, TikTok. AI-optimized campaigns and budgets.</p></div>
+</div></div></section>
+
+<section id="how"><div class="container"><div class="section-header"><div class="section-label reveal">How It Works</div><h2 class="section-title reveal">Live in 3 Simple Steps</h2><p class="section-desc reveal">Get your AI operations team running in minutes, not months.</p></div>
+<div class="how-steps">
+<div class="step reveal reveal-delay-1"><div class="step-num"><span>01</span></div><h3>Connect</h3><p>Link your CRM, MLS, social accounts, and tools. We integrate with 50+ platforms out of the box.</p></div>
+<div class="step reveal reveal-delay-2"><div class="step-num"><span>02</span></div><h3>Configure</h3><p>Tell your agents about your brand, market, and goals. They learn your voice and preferences.</p></div>
+<div class="step reveal reveal-delay-3"><div class="step-num"><span>03</span></div><h3>Launch</h3><p>Flip the switch. Your 10-agent team starts working immediately — generating, nurturing, and closing.</p></div>
+</div></div></section>
+
+<section class="pricing" id="pricing"><div class="container"><div class="section-header"><div class="section-label reveal">Pricing</div><h2 class="section-title reveal">Simple, Transparent Pricing</h2><p class="section-desc reveal">No hidden fees. No per-seat charges. Just powerful AI agents working for you.</p></div>
+<div class="pricing-grid">
+<div class="price-card reveal reveal-delay-1"><div class="tier">Starter</div><div class="price">$497<span>/mo</span></div><p class="price-desc">Perfect for solo agents and small teams</p><ul><li>3 AI Agents of your choice</li><li>Up to 500 leads/month</li><li>Basic CRM integration</li><li>Social media scheduling</li><li>Email support</li></ul><a href="#cta" class="btn btn-ghost">Get Started</a></div>
+<div class="price-card popular reveal reveal-delay-2"><div class="tier">Growth</div><div class="price">$997<span>/mo</span></div><p class="price-desc">For growing teams ready to scale</p><ul><li>All 10 AI Agents</li><li>Unlimited leads</li><li>Advanced CRM + MLS integration</li><li>Ad campaign management</li><li>Priority support + onboarding</li><li>Custom brand training</li></ul><a href="#cta" class="btn btn-primary"><span>Get Started</span></a></div>
+<div class="price-card reveal reveal-delay-3"><div class="tier">Enterprise</div><div class="price">Custom</div><p class="price-desc">For brokerages and large operations</p><ul><li>Everything in Growth</li><li>Multi-office support</li><li>Custom agent development</li><li>Dedicated account manager</li><li>SLA guarantee</li><li>API access</li></ul><a href="#cta" class="btn btn-ghost">Contact Sales</a></div>
+</div></div></section>
+
+<section><div class="container"><div class="section-header"><div class="section-label reveal">Testimonials</div><h2 class="section-title reveal">Trusted by Top Producers</h2><p class="section-desc reveal">See what real estate professionals are saying about AREOS.</p></div>
+<div class="testimonials-grid">
+<div class="testimonial reveal reveal-delay-1"><div class="stars">★★★★★</div><blockquote>"We replaced three full-time VAs and our lead conversion actually went up 40%. The AI agents never sleep, never forget a follow-up, and never call in sick."</blockquote><div class="author"><div class="avatar">MR</div><div class="author-info"><div class="name">Marcus Rodriguez</div><div class="role">Broker, Rodriguez Realty Group</div></div></div></div>
+<div class="testimonial reveal reveal-delay-2"><div class="stars">★★★★★</div><blockquote>"The content agent alone is worth the subscription. It creates better social posts than my previous marketing agency — and it does it every single day without me asking."</blockquote><div class="author"><div class="avatar">SK</div><div class="author-info"><div class="name">Sarah Kim</div><div class="role">Team Lead, Keller Williams</div></div></div></div>
+<div class="testimonial reveal reveal-delay-3"><div class="stars">★★★★★</div><blockquote>"From $2K/month on ads with no tracking to 6x ROAS in 60 days. The ad specialist agent optimizes campaigns better than any human media buyer I've hired."</blockquote><div class="author"><div class="avatar">JT</div><div class="author-info"><div class="name">James Thompson</div><div class="role">Owner, Thompson Properties</div></div></div></div>
+</div></div></section>
+
+<section class="faq" id="faq"><div class="container"><div class="section-header"><div class="section-label reveal">FAQ</div><h2 class="section-title reveal">Frequently Asked Questions</h2></div>
+<div class="faq-list">
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">What exactly is Agent as a Service (AaaS)?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">AaaS is a new model where instead of hiring human employees for every business function, you deploy specialized AI agents. Each agent is trained for a specific role — like lead management, content creation, or customer support — and works 24/7 at a fraction of the cost of a human hire.</div></div></div>
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">Will this replace my real estate agents?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">No. AREOS replaces your back-office and operations team — not your sales agents. It handles marketing, lead nurturing, admin, and support so your human agents can focus 100% on what they do best: building relationships and closing deals.</div></div></div>
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">How long does setup take?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">Most teams are fully onboarded in under a week. Basic setup takes about 5 minutes — connect your accounts, set your preferences, and launch. Fine-tuning your agents to match your brand voice takes 2-3 days of learning.</div></div></div>
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">What tools and platforms do you integrate with?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">We integrate with 50+ tools including Salesforce, HubSpot, Follow Up Boss, kvCORE, Zillow, Realtor.com, Facebook, Instagram, Google Ads, Mailchimp, and many more. Custom integrations are available on Enterprise plans.</div></div></div>
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">Can I cancel anytime?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">Absolutely. All plans are month-to-month with no long-term contracts. Cancel anytime from your dashboard — no questions asked, no cancellation fees.</div></div></div>
+<div class="faq-item reveal"><div class="faq-q" onclick="this.parentElement.classList.toggle('open');let a=this.nextElementSibling;a.style.maxHeight=a.style.maxHeight?null:a.scrollHeight+'px'">Is my data secure?<span class="arrow">▼</span></div><div class="faq-a"><div class="faq-a-inner">Yes. We use enterprise-grade encryption, are SOC 2 compliant, and never share or sell your data. Your client information and business data remain 100% yours.</div></div></div>
+</div></div></section>
+
+<section class="final-cta" id="cta"><div class="glow glow-1"></div><div class="glow glow-2"></div><div class="container">
+<div class="section-label reveal">Ready to Scale?</div>
+<h2 class="reveal">Stop Hiring. Start Deploying.</h2>
+<p class="reveal">Join hundreds of real estate teams who've replaced their back-office with AI. Get started in minutes.</p>
+<form class="email-form reveal" onsubmit="event.preventDefault();this.innerHTML='<p style=color:var(--teal);font-weight:600>🎉 You are on the list! We will be in touch.</p>'"><input type="email" placeholder="Enter your work email" required><button class="btn btn-primary" type="submit"><span>Get Early Access</span></button></form>
+</div></section>
+
+<footer><div class="container">
+<div class="footer-top">
+<div class="footer-brand"><span class="logo">AREOS</span><p>Your AI-powered real estate operations team. 10 agents. One platform. Zero overhead.</p></div>
+<div class="footer-links">
+<div class="footer-col"><h4>Product</h4><a href="#agents">AI Agents</a><a href="#pricing">Pricing</a><a href="#how">How It Works</a><a href="#faq">FAQ</a></div>
+<div class="footer-col"><h4>Company</h4><a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a></div>
+<div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+</div></div>
+<div class="footer-bottom"><p>© 2026 Eccentric Systems. All rights reserved.</p>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+</script>
+</body>
+</html>
